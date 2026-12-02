@@ -3,6 +3,9 @@
  * pulling the 3D engine into the initial bundle (scenes are loaded with dynamic import()).
  */
 
+/** Day ("light") or night ("dark") colours, for scenes drawn on the page background. */
+export type SceneTheme = "light" | "dark";
+
 /** Every scene returns a controller; the React host calls `dispose()` when it unmounts. */
 export type SceneController = {
   dispose(): void;
@@ -31,6 +34,8 @@ export type HeroSceneParams = {
   compact: boolean;
   /** Scroll progress 0..1, called every frame (used to fade the copy). */
   onProgress?: (progress: number) => void;
+  /** Night colours when "dark". */
+  theme?: SceneTheme;
 };
 
 export type SkylineSceneParams = {

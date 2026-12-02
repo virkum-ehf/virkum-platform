@@ -19,7 +19,7 @@
   margin-top: clamp(32px, 4vw, 56px);
   font-weight: 600;
   font-size: 15px;
-  color: var(--color-cobalt);
+  color: var(--color-accent);
 }
 
 .back:hover {
@@ -47,7 +47,7 @@
 .prose li {
   font-size: 18px;
   line-height: 1.75;
-  color: #262d39;
+  color: var(--color-text-soft);
 }
 
 .prose h2 {
@@ -82,7 +82,7 @@
   justify-items: start;
   gap: 14px;
   padding-top: 32px;
-  border-top: 1px solid var(--color-mist);
+  border-top: 1px solid var(--color-line);
 }
 
 /* Call to action: navy panel with the cut corner */
@@ -92,7 +92,7 @@
 
 .ctaBody {
   padding: clamp(36px, 5vw, 72px);
-  background: var(--color-navy);
+  background: var(--color-panel);
 }
 
 .ctaBody h2 {
@@ -116,7 +116,7 @@
 .related {
   margin-top: 80px;
   padding-top: 40px;
-  border-top: 1px solid var(--color-mist);
+  border-top: 1px solid var(--color-line);
 }
 
 .related h2 {
@@ -127,7 +127,7 @@
 .relatedItem {
   display: block;
   padding-block: 24px;
-  border-bottom: 1px solid var(--color-mist);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .relatedItem strong {
@@ -137,24 +137,24 @@
     Arial,
     sans-serif;
   letter-spacing: -0.015em;
-  color: var(--color-navy);
+  color: var(--color-heading);
   transition: color 0.15s;
 }
 
 .relatedItem:hover strong {
-  color: var(--color-cobalt);
+  color: var(--color-accent);
 }
 
 .relatedItem > span {
   display: block;
   margin-top: 8px;
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .relatedItem > .relatedRead {
   display: inline-flex;
   margin-top: 12px;
-  color: var(--color-cobalt);
+  color: var(--color-accent);
 }
 
 .relatedItem:hover .relatedRead {
@@ -164,9 +164,9 @@
 /* Author card */
 .author {
   padding: 28px;
-  border: 1px solid var(--color-mist);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
-  background: #fff;
+  background: var(--color-surface-raised);
 }
 
 .authorSticky {
@@ -201,20 +201,20 @@
     700 17px/1.3 var(--font-display),
     Arial,
     sans-serif;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .role {
   font-size: 14px;
   line-height: 1.45;
   margin-top: 4px;
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .author dl {
   margin-block: 24px;
   padding-top: 20px;
-  border-top: 1px solid var(--color-mist);
+  border-top: 1px solid var(--color-line);
   display: grid;
   gap: 16px;
 }
@@ -226,7 +226,7 @@
     sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .author dd {

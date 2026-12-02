@@ -7,11 +7,12 @@ import { BasaltField } from "../engine/field";
 import { cellAt, hexCells, nearest, ziggurat } from "../engine/hex";
 import { clamp01, ease, rng } from "../engine/math";
 import { isCalm } from "../engine/motion";
+import { NIGHT_PANEL } from "../engine/palettes";
 import type { HeroSceneParams, SceneController } from "../types";
 
 export function mountHeroScene(
   host: HTMLElement,
-  { section, compact, onProgress }: HeroSceneParams,
+  { section, compact, onProgress, theme = "light" }: HeroSceneParams,
 ): SceneController | null {
   const cells = hexCells(compact ? 13 : 26, compact ? 12 : 15);
   const mint = nearest(cells, compact ? { x: 1.6, z: -1.2 } : { x: 3.9, z: -1.0 });
@@ -47,6 +48,7 @@ export function mountHeroScene(
     ripple: true,
     hitY: 1.4,
     introSpread: 0.9,
+    ...(theme === "dark" ? NIGHT_PANEL : {}),
     beforeUpdate: (_time, f) => {
       const rect = section.getBoundingClientRect();
       const progress = isCalm() ? 0 : clamp01(-rect.top / (rect.height * 0.7));

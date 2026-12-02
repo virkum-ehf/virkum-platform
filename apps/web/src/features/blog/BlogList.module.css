@@ -1,9 +1,9 @@
 .posts > li {
-  border-top: 1px solid var(--color-mist);
+  border-top: 1px solid var(--color-line);
 }
 
 .posts > li:last-child {
-  border-bottom: 1px solid var(--color-mist);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .post {
@@ -25,27 +25,27 @@
 .meta time {
   font-size: 14px;
   font-weight: 500;
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 /* Where the search matched: in the title (cobalt) or in the text. */
 .match {
   padding: 5px 9px;
   border-radius: 8px;
-  border: 1px solid var(--color-mist);
+  border: 1px solid var(--color-line);
   font:
     600 11px/1 var(--font-sans),
     Arial,
     sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .matchTitle {
-  border-color: color-mix(in srgb, var(--color-cobalt) 35%, transparent);
-  background: var(--color-cobalt-wash);
-  color: var(--color-cobalt);
+  border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  background: var(--color-accent-wash);
+  color: var(--color-accent);
 }
 
 .content {
@@ -63,12 +63,12 @@
 }
 
 .content h2 a:hover {
-  color: var(--color-cobalt);
+  color: var(--color-accent);
 }
 
 .content p {
   font-size: 18px;
-  color: var(--color-slate);
+  color: var(--color-muted);
   margin-bottom: 20px;
   max-width: 38em;
 }

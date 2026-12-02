@@ -8,7 +8,7 @@ import type { SceneController } from "../types";
 export type SceneStatus = "loading" | "ready" | "failed";
 
 type Options = {
-  /** Changing this rebuilds the scene (for example when crossing the phone breakpoint). */
+  /** Changing this rebuilds the scene (crossing the phone breakpoint, switching day/night). */
   key?: string | number;
   /**
    * Start loading only when the host comes this close to the viewport (a CSS margin such as
@@ -32,7 +32,9 @@ export function useBasaltScene<C extends SceneController>(
   mount: (host: HTMLElement, signal: AbortSignal) => Promise<C | null>,
   { key, lazyMargin }: Options = {},
 ): { status: SceneStatus; controllerRef: RefObject<C | null> } {
-  const [status, setStatus] = useState<SceneStatus>("loading");
+  // The status belongs to the scene built for one `key`. While a new key's scene is being built the
+  // status reads "loading", so callers that apply state on "ready" do so again for the new scene.
+  const [built, setBuilt] = useState<{ key: Options["key"]; status: SceneStatus }>({ key, status: "loading" });
   const controllerRef = useRef<C | null>(null);
   // Always calls the latest `mount` without making it an effect dependency.
   const mountScene = useEffectEvent((host: HTMLElement, signal: AbortSignal) => mount(host, signal));
@@ -47,7 +49,7 @@ export function useBasaltScene<C extends SceneController>(
       controller?.dispose();
       controller = null;
       controllerRef.current = null;
-      setStatus("failed");
+      setBuilt({ key, status: "failed" });
     };
     host.addEventListener(CONTEXT_LOST_EVENT, onLost);
 
@@ -60,10 +62,10 @@ export function useBasaltScene<C extends SceneController>(
           }
           controller = created;
           controllerRef.current = created;
-          setStatus(created ? "ready" : "failed");
+          setBuilt({ key, status: created ? "ready" : "failed" });
         })
         .catch(() => {
-          if (!abort.signal.aborted) setStatus("failed");
+          if (!abort.signal.aborted) setBuilt({ key, status: "failed" });
         });
     };
 
@@ -91,5 +93,5 @@ export function useBasaltScene<C extends SceneController>(
     };
   }, [hostRef, key, lazyMargin]);
 
-  return { status, controllerRef };
+  return { status: built.key === key ? built.status : "loading", controllerRef };
 }

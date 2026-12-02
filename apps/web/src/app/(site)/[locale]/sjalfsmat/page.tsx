@@ -36,7 +36,7 @@ export default async function SjalfsmatPage({ params }: { params: Promise<{ loca
         ]}
       />
 
-      <main className="bg-frost">
+      <main className="bg-surface-tint">
         <PageHead
           eyebrow={t("eyebrow")}
           title={

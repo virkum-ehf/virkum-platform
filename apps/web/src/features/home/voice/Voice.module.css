@@ -1,6 +1,6 @@
 .voice {
   padding-block: var(--section);
-  background: var(--color-navy);
+  background: var(--color-panel);
 }
 
 .grid {

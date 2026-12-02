@@ -18,7 +18,7 @@
 
 .intro {
   max-width: 44em;
-  color: var(--color-slate);
+  color: var(--color-muted);
   font-size: 18px;
 }
 
@@ -34,7 +34,7 @@
   column-gap: 24px;
   align-items: end;
   padding: clamp(36px, 5vw, 72px);
-  background: var(--color-navy);
+  background: var(--color-panel);
   color: #fff;
 }
 
@@ -92,7 +92,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 64px;
-  border-block: 1px solid var(--color-mist);
+  border-block: 1px solid var(--color-line);
 }
 
 .metric {
@@ -101,12 +101,12 @@
 
 .metric + .metric {
   padding-left: 28px;
-  border-left: 1px solid var(--color-mist);
+  border-left: 1px solid var(--color-line);
 }
 
 .metricLabel {
   font-size: 14px;
-  color: var(--color-slate);
+  color: var(--color-muted);
   font-weight: 500;
 }
 
@@ -117,7 +117,7 @@
     Arial,
     sans-serif;
   letter-spacing: -0.03em;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .metricValue small {
@@ -126,7 +126,7 @@
     Arial,
     sans-serif;
   letter-spacing: 0;
-  color: var(--color-slate);
+  color: var(--color-muted);
   margin-left: 6px;
 }
 
@@ -134,7 +134,7 @@
   margin-top: 12px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--color-ink);
+  color: var(--color-text);
 }
 
 /* Strengths and risks */
@@ -173,7 +173,7 @@
 
 .blockHead p {
   grid-column: 8 / 13;
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 /* Scenarios */
@@ -186,16 +186,16 @@
 .scenario {
   position: relative;
   padding: 32px;
-  border: 1px solid var(--color-mist);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
-  background: #fff;
+  background: var(--color-surface-raised);
   display: grid;
   align-content: start;
   gap: 6px;
 }
 
 .scenario :global(.t-label) {
-  color: var(--color-slate);
+  color: var(--color-muted);
   margin-bottom: 18px;
 }
 
@@ -205,7 +205,7 @@
 }
 
 .highlight :global(.t-label) {
-  color: var(--color-cobalt);
+  color: var(--color-accent);
 }
 
 .chart {
@@ -226,11 +226,11 @@
     700 20px / 1.3 var(--font-display),
     Arial,
     sans-serif;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .from {
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .amount {
@@ -240,17 +240,17 @@
     Arial,
     sans-serif;
   letter-spacing: -0.02em;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .highlight .amount {
-  color: var(--color-cobalt);
+  color: var(--color-accent);
 }
 
 /* Recommendations, with a rail that fills while reading */
 .actions {
   position: relative;
-  border-top: 1px solid var(--color-mist);
+  border-top: 1px solid var(--color-line);
 }
 
 .actions::before,
@@ -264,7 +264,7 @@
 }
 
 .actions::before {
-  background: var(--color-mist);
+  background: var(--color-line);
 }
 
 .actions::after {
@@ -278,7 +278,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 24px;
   padding-block: 36px;
-  border-bottom: 1px solid var(--color-mist);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .when {
@@ -289,11 +289,11 @@
 }
 
 .when :global(.t-label) {
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .actions li:first-child .when :global(.t-label) {
-  color: var(--color-cobalt);
+  color: var(--color-accent);
 }
 
 .index {
@@ -301,7 +301,7 @@
     700 15px / 16px var(--font-display),
     Arial,
     sans-serif;
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .what {
@@ -315,7 +315,7 @@
 }
 
 .what p {
-  color: var(--color-slate);
+  color: var(--color-muted);
   font-size: 17px;
 }
 
@@ -324,7 +324,7 @@
   margin-top: clamp(80px, 8vw, 128px);
   padding: clamp(36px, 5vw, 64px);
   border-radius: var(--radius-card);
-  background: var(--color-frost);
+  background: var(--color-surface-tint);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 24px;
@@ -342,7 +342,7 @@
     Arial,
     sans-serif;
   letter-spacing: -0.01em;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 @media (max-width: 1079px) {
@@ -367,7 +367,7 @@
   }
 
   .metric:nth-child(n + 3) {
-    border-top: 1px solid var(--color-mist);
+    border-top: 1px solid var(--color-line);
   }
 
   .actions::before,
@@ -406,7 +406,7 @@
   }
 
   .metric + .metric {
-    border-top: 1px solid var(--color-mist);
+    border-top: 1px solid var(--color-line);
   }
 
   .twoUp {
@@ -442,4 +442,14 @@
   .closing p:not(:global(.t-label)) {
     grid-column: 1 / 13;
   }
+}
+
+/* The scenario chart's plain column: navy by day, a muted blue at night, so the cobalt column of the
+   likely scenario still stands out (white would outshine it). */
+.scenario {
+  --scenario-column: var(--color-navy);
+}
+
+:global([data-theme="dark"]) .scenario {
+  --scenario-column: #5b6789;
 }

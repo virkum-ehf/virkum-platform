@@ -204,3 +204,8 @@
     grid-column: auto;
   }
 }
+
+/* At night the page above is nearly as dark as the footer, so a hairline marks where it starts. */
+:global([data-theme="dark"]) .footer {
+  border-top: 1px solid var(--on-dark-line);
+}

@@ -7,11 +7,12 @@
 import { BasaltField } from "../engine/field";
 import { cellAt, hexCells, nearest, ziggurat } from "../engine/hex";
 import { rng } from "../engine/math";
-import type { StepsController } from "../types";
+import { NIGHT_PANEL } from "../engine/palettes";
+import type { SceneTheme, StepsController } from "../types";
 
 const BOTTLENECKS = [14, 31, 47, 66];
 
-export function mountStepsScene(host: HTMLElement): StepsController | null {
+export function mountStepsScene(host: HTMLElement, theme: SceneTheme = "light"): StepsController | null {
   const cells = hexCells(11, 8);
   const mint = nearest(cells, { x: 1.2, z: -0.6 });
   const centre = cellAt(cells, mint);
@@ -40,6 +41,7 @@ export function mountStepsScene(host: HTMLElement): StepsController | null {
     liftColor: "#6F8DFF",
     hitY: 1.0,
     introSpread: 0.7,
+    ...(theme === "dark" ? NIGHT_PANEL : {}),
   });
   if (!field.ok) {
     field.dispose();

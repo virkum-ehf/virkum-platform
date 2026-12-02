@@ -50,7 +50,7 @@
 .panelBody {
   position: relative;
   overflow: hidden;
-  background: var(--color-navy);
+  background: var(--color-panel);
 }
 
 .field {
@@ -82,7 +82,7 @@
 .progress i {
   width: 14px;
   height: 30px;
-  background: var(--color-mist);
+  background: var(--color-line);
   clip-path: polygon(0 18%, 50% 0, 100% 18%, 100% 100%, 0 100%);
   transition: background-color 0.4s ease;
 }
@@ -96,12 +96,12 @@
   grid-column: 1 / 6;
   grid-row: 2;
   margin-top: 32px;
-  border-top: 1px solid var(--color-mist);
+  border-top: 1px solid var(--color-line);
   align-self: start;
 }
 
 .item {
-  border-bottom: 1px solid var(--color-mist);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .stepHead {
@@ -116,12 +116,12 @@
 
 .stepNo {
   min-width: 62px;
-  color: var(--color-slate) !important;
+  color: var(--color-muted) !important;
   transition: color 0.3s;
 }
 
 .active .stepNo {
-  color: var(--color-cobalt) !important;
+  color: var(--color-accent) !important;
 }
 
 .name {
@@ -130,7 +130,7 @@
     Arial,
     sans-serif;
   letter-spacing: -0.02em;
-  color: var(--color-navy);
+  color: var(--color-heading);
   transition: color 0.3s;
 }
 
@@ -153,13 +153,13 @@
 .sub {
   margin-bottom: 10px;
   font-weight: 600;
-  color: var(--color-cobalt);
+  color: var(--color-accent);
 }
 
 .text {
   max-width: 34em;
   margin-bottom: 18px;
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .meta {
@@ -168,17 +168,17 @@
   gap: 16px;
   padding-block: 14px;
   margin-bottom: 18px;
-  border-top: 1px solid var(--color-mist);
+  border-top: 1px solid var(--color-line);
   font-size: 15px;
 }
 
 .meta dt {
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .meta dd {
   font-weight: 600;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .body :global(.btn),
@@ -206,7 +206,7 @@
   }
 
   .item:not(.active) .stepHead:hover .name {
-    color: var(--color-navy);
+    color: var(--color-heading);
   }
 
   .body {
@@ -246,7 +246,7 @@
   }
 
   .active .name {
-    color: var(--color-cobalt);
+    color: var(--color-accent);
   }
 }
 
@@ -260,4 +260,8 @@
   .body {
     transition: none;
   }
+}
+
+:global([data-theme="dark"]) .item:not(.active) .name {
+  color: #7d8698; /* 4.7:1 on the night tint */
 }

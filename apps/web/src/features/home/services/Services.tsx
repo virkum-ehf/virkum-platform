@@ -11,7 +11,7 @@ export async function Services() {
   const items = (messages.serviceCards as { items: Step[] }).items;
 
   return (
-    <section id="thjonusta" className={cn(styles.services, "bg-frost")}>
+    <section id="thjonusta" className={cn(styles.services, "bg-surface-tint")}>
       <StepsStory
         items={items}
         labels={{ featured: t("featuredPill"), duration: t("durationLabel"), book: t("bookCall") }}

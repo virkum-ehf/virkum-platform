@@ -11,6 +11,9 @@ import { PageTransition } from "@/components/layout/page-transition/PageTransiti
 import { RevealOnRoute } from "@/components/layout/RevealOnRoute";
 import { PreserveSearchParams } from "@/components/navigation/PreserveSearchParams";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ThemeScript } from "@/components/theme/ThemeScript";
+import { ThemeSync } from "@/components/theme/ThemeSync";
+import { themeViewport } from "@/components/theme/viewport";
 import { env } from "@/config/env";
 import { SITE_URL } from "@/config/site";
 import { resolveLocale } from "@/i18n/server";
@@ -18,10 +21,7 @@ import { organizationJsonLd } from "@/lib/seo/json-ld";
 
 import { fontVariables } from "../../fonts";
 
-export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
-  colorScheme: "light",
-};
+export const viewport: Viewport = themeViewport;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const locale = await resolveLocale(params);
@@ -91,7 +91,11 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body className="antialiased" suppressHydrationWarning>
+        <ThemeSync />
         <NextIntlClientProvider
           locale={locale}
           messages={{

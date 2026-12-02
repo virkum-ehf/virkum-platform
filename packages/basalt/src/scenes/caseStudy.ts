@@ -2,9 +2,10 @@
 import { BasaltField } from "../engine/field";
 import { cellAt, hexCells, nearest } from "../engine/hex";
 import { rng } from "../engine/math";
-import type { SceneController } from "../types";
+import { NIGHT_PANEL } from "../engine/palettes";
+import type { SceneController, SceneTheme } from "../types";
 
-export function mountCaseStudyScene(host: HTMLElement): SceneController | null {
+export function mountCaseStudyScene(host: HTMLElement, theme: SceneTheme = "light"): SceneController | null {
   const cells = hexCells(9, 7);
   const mint = nearest(cells, { x: 1.0, z: -0.6 });
   const centre = cellAt(cells, mint);
@@ -33,6 +34,7 @@ export function mountCaseStudyScene(host: HTMLElement): SceneController | null {
     ripple: true,
     hitY: 1.0,
     introSpread: 0.6,
+    ...(theme === "dark" ? NIGHT_PANEL : {}),
   });
   if (!field.ok) {
     field.dispose();

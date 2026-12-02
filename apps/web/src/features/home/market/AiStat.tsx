@@ -5,6 +5,9 @@ import type { AiGridController, AiGroup } from "@virkum/basalt/types";
 import { cn } from "@virkum/ui";
 import { useRef, useState } from "react";
 
+import { currentTheme } from "@/components/theme/theme";
+import { useTheme } from "@/components/theme/useTheme";
+
 import styles from "./Market.module.css";
 
 type AiStatProps = {
@@ -25,11 +28,17 @@ const percentOf = (text: string) => text.match(/\d+\s?%/)?.[0] ?? "";
 export function AiStat({ eyebrow, lineStrong, lineMuted, lineAccent, sourceNote }: AiStatProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [hot, setHot] = useState<AiGroup | null>(null);
-  const { status, controllerRef } = useBasaltScene<AiGridController>(hostRef, async (host, signal) => {
-    const { mountAiGridScene } = await import("@virkum/basalt/scenes/aiGrid");
-    if (signal.aborted) return null;
-    return mountAiGridScene(host);
-  });
+  // The grid is drawn on the page background: switching day/night rebuilds it with the other colours.
+  const theme = useTheme();
+  const { status, controllerRef } = useBasaltScene<AiGridController>(
+    hostRef,
+    async (host, signal) => {
+      const { mountAiGridScene } = await import("@virkum/basalt/scenes/aiGrid");
+      if (signal.aborted) return null;
+      return mountAiGridScene(host, currentTheme());
+    },
+    { key: theme ?? undefined },
+  );
 
   const point = (group: AiGroup | null) => {
     setHot(group);

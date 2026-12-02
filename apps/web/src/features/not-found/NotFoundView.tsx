@@ -3,7 +3,8 @@ import NextLink from "next/link";
 
 import styles from "./NotFound.module.css";
 
-const MIST = "#DDE3EC";
+/** Columns in the line colour, which follows day and night mode. */
+const MIST = "var(--color-line)";
 
 export type NotFoundCopy = {
   code: string;

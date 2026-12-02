@@ -5,7 +5,7 @@
   place-items: center;
   padding-block: 64px;
   text-align: center;
-  background: var(--color-frost);
+  background: var(--color-surface-tint);
 }
 
 .row {
@@ -23,7 +23,7 @@
 }
 
 .description {
-  color: var(--color-slate);
+  color: var(--color-muted);
   font-size: 18px;
   margin-bottom: 36px;
 }
