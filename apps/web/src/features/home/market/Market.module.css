@@ -20,17 +20,17 @@
     Arial,
     sans-serif;
   letter-spacing: -0.02em;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .muted {
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .hot {
   cursor: default;
   text-decoration: underline dotted 2px;
-  text-decoration-color: rgba(43, 89, 255, 0.28);
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
   text-underline-offset: 0.18em;
   transition:
     opacity 0.3s ease,
@@ -49,7 +49,7 @@
   margin-top: 28px;
   font-size: 13px;
   line-height: 1.6;
-  color: var(--color-slate);
+  color: var(--color-muted);
   max-width: 52em;
 }
 
@@ -83,7 +83,7 @@
     Arial,
     sans-serif;
   letter-spacing: -0.02em;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .gridFailed .key {
@@ -115,7 +115,7 @@
 .rule {
   margin-top: clamp(96px, 9vw, 144px);
   padding-top: clamp(64px, 6vw, 96px);
-  border-top: 1px solid var(--color-mist);
+  border-top: 1px solid var(--color-line);
 }
 
 .ruleHead {
@@ -152,7 +152,7 @@
     Arial,
     sans-serif;
   letter-spacing: -0.02em;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .bar.hasHot b {
@@ -170,7 +170,7 @@
 }
 
 .bar .g1 {
-  background: var(--color-mist);
+  background: var(--color-line);
 }
 
 .bar .g2 {
@@ -203,7 +203,7 @@
 .card {
   cursor: default;
   padding-top: 24px;
-  border-top: 2px solid var(--color-mist);
+  border-top: 2px solid var(--color-line);
 }
 
 .cards .g2 {
@@ -223,7 +223,7 @@
     800 15px/1 var(--font-display),
     Arial,
     sans-serif;
-  color: var(--color-cobalt);
+  color: var(--color-accent);
   margin-bottom: 14px;
 }
 
@@ -233,7 +233,7 @@
 }
 
 .card p:not(.pct) {
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .callout {
@@ -250,7 +250,7 @@
     Arial,
     sans-serif;
   letter-spacing: -0.015em;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 @media (max-width: 1079px) {

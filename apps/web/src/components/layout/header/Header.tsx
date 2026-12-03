@@ -11,6 +11,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import styles from "./Header.module.css";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { isActive, NAV_ITEMS, type NavItem, SERVICES_HASH } from "./navigation";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 /** A page section with this attribute has a dark background; the header is transparent over it. */
 const DARK_HERO_SELECTOR = "[data-header-overlay]";
@@ -166,6 +167,7 @@ export function Header() {
           <nav className={styles.nav}>{NAV_ITEMS.map((item) => renderItem(item, false))}</nav>
 
           <div className={styles.actions}>
+            <ThemeSwitch />
             <LanguageSwitch />
             <BookingLink className={cn("btn btn-sm btn-secondary", styles.cta)}>{tCommon("bookCall")}</BookingLink>
           </div>
@@ -186,7 +188,10 @@ export function Header() {
       <div id="site-menu" className={cn(styles.sheet, open && styles.sheetOpen)} hidden={!open}>
         <nav>{NAV_ITEMS.map((item) => renderItem(item, true))}</nav>
         <div className={styles.menuFoot}>
-          <LanguageSwitch onSwitch={close} />
+          <div className={styles.menuControls}>
+            <ThemeSwitch />
+            <LanguageSwitch onSwitch={close} />
+          </div>
           <BookingLink className="btn btn-primary btn-block" onClick={close}>
             {tCommon("bookCall")}
           </BookingLink>

@@ -46,8 +46,10 @@ export function ProgressColumns({ step, total, finished, className }: ProgressCo
             />
           );
         }
-        if (i === step) return <path key={i} d={d} fill="#EEF2FF" stroke="#2B59FF" strokeWidth={1.5} />;
-        return <path key={i} d={d} fill="#DDE3EC" />;
+        if (i === step) {
+          return <path key={i} d={d} fill="var(--color-accent-wash)" stroke="#2B59FF" strokeWidth={1.5} />;
+        }
+        return <path key={i} d={d} fill="var(--color-line)" />;
       })}
     </svg>
   );

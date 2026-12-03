@@ -18,6 +18,22 @@
   --color-mist: #dde3ec; /* borders */
   --color-frost: #f4f7fb; /* page tint */
 
+  /* Colour roles: what a colour is for. These are the day values; night mode replaces them below.
+     Use a role for anything that changes between day and night (backgrounds, text, lines). Surfaces
+     that are dark in both modes (the hero, the quote, navy panels, the footer) keep palette colours. */
+  --color-surface: var(--color-white); /* page and header */
+  --color-surface-tint: var(--color-frost); /* tinted sections */
+  --color-surface-raised: var(--color-white); /* cards, fields, the cookie banner */
+  --color-line: var(--color-mist); /* borders, dividers, empty bars */
+  --color-line-strong: #bac4d4; /* hovered borders */
+  --color-heading: var(--color-navy);
+  --color-text: var(--color-ink);
+  --color-text-soft: #262d39; /* long-form text */
+  --color-muted: var(--color-slate); /* secondary text */
+  --color-accent: var(--color-cobalt); /* labels, links, highlighted words */
+  --color-accent-wash: var(--color-cobalt-wash); /* tinted tags and selected options */
+  --color-panel: var(--color-navy); /* the hero, the quote and navy panels; 3D fields fade into it */
+
   /* next/font sets --font-manrope and --font-inter on <html>. */
   --font-*: initial;
   --font-display: var(--font-manrope), Arial, sans-serif;
@@ -49,3 +65,31 @@
     --header-h: 68px;
   }
 }
+
+/* Night mode. The theme script in apps/web (components/theme) sets data-theme on <html> before the
+   first paint: the visitor's choice, or the system setting until they choose. Text keeps WCAG AA
+   contrast (4.5:1) on the page, tinted sections and cards. */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-surface: #0f131a;
+  --color-surface-tint: #151a23;
+  --color-surface-raised: #1a202b;
+  --color-line: #283040;
+  --color-line-strong: #3d4759;
+  --color-heading: #f3f5f9;
+  --color-text: #d6dbe4;
+  --color-text-soft: #c5ccd8;
+  --color-muted: #9ba4b4;
+  /* Cobalt is too dark for text at night; this lighter blue keeps day's colour coding. */
+  --color-accent: #7b97ff;
+  --color-accent-wash: rgba(79, 120, 255, 0.16);
+  /* Keep in step with the night fog of the 3D fields (@virkum/basalt engine/palettes.ts). */
+  --color-panel: #0b1233;
+}
+
+/* `dark:` utilities follow night mode rather than the system setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

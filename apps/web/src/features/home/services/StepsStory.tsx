@@ -8,6 +8,8 @@ import { useMediaQuery } from "@virkum/ui/client";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { BookingLink } from "@/components/BookingLink";
+import { currentTheme } from "@/components/theme/theme";
+import { useTheme } from "@/components/theme/useTheme";
 
 import styles from "./Services.module.css";
 
@@ -38,11 +40,17 @@ export function StepsStory({ items, labels, head }: StepsStoryProps) {
   const [active, setActive] = useState(0);
   const count = items.length;
 
-  const { status, controllerRef } = useBasaltScene<StepsController>(hostRef, async (host, signal) => {
-    const { mountStepsScene } = await import("@virkum/basalt/scenes/steps");
-    if (signal.aborted) return null;
-    return mountStepsScene(host);
-  });
+  // Switching day/night rebuilds the field with the other colours; the effect below then restores the step.
+  const theme = useTheme();
+  const { status, controllerRef } = useBasaltScene<StepsController>(
+    hostRef,
+    async (host, signal) => {
+      const { mountStepsScene } = await import("@virkum/basalt/scenes/steps");
+      if (signal.aborted) return null;
+      return mountStepsScene(host, currentTheme());
+    },
+    { key: theme ?? undefined },
+  );
 
   // The 3D panel follows the active step.
   useEffect(() => {

@@ -13,7 +13,7 @@ export async function Testimonials() {
   const marks = locale === "is" ? { open: "„", close: "“" } : { open: "“", close: "”" };
 
   return (
-    <section className={cn("section bg-frost")}>
+    <section className={cn("section bg-surface-tint")}>
       <div className="wrap">
         <header className={styles.head}>
           <p className="t-label reveal">{t("eyebrow")}</p>

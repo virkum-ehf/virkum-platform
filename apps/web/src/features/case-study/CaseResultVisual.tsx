@@ -4,6 +4,9 @@ import { useBasaltScene } from "@virkum/basalt/react";
 import { cn, Columns } from "@virkum/ui";
 import { useRef } from "react";
 
+import { currentTheme } from "@/components/theme/theme";
+import { useTheme } from "@/components/theme/useTheme";
+
 import styles from "./CaseStudy.module.css";
 
 /** Flat rising columns, shown when WebGL is not available. */
@@ -24,11 +27,17 @@ function RisingColumns() {
 /** The result panel's 3D field: columns rising to the mint one (cursor lifts, click ripples). */
 export function CaseResultVisual() {
   const hostRef = useRef<HTMLDivElement>(null);
-  const { status } = useBasaltScene(hostRef, async (host, signal) => {
-    const { mountCaseStudyScene } = await import("@virkum/basalt/scenes/caseStudy");
-    if (signal.aborted) return null;
-    return mountCaseStudyScene(host);
-  });
+  // Switching day/night rebuilds the field with the other colours.
+  const theme = useTheme();
+  const { status } = useBasaltScene(
+    hostRef,
+    async (host, signal) => {
+      const { mountCaseStudyScene } = await import("@virkum/basalt/scenes/caseStudy");
+      if (signal.aborted) return null;
+      return mountCaseStudyScene(host, currentTheme());
+    },
+    { key: theme ?? undefined },
+  );
 
   if (status === "failed") {
     return (

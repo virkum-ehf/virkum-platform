@@ -16,8 +16,9 @@ export function LocaleRedirect() {
   }, [router]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-white">
-      <Logo height={35} className="animate-pulse motion-reduce:animate-none" />
+    <div className="flex min-h-screen items-center justify-center bg-surface">
+      <Logo height={35} className="day-only animate-pulse motion-reduce:animate-none" />
+      <Logo variant="onDark" height={35} className="night-only animate-pulse motion-reduce:animate-none" />
     </div>
   );
 }

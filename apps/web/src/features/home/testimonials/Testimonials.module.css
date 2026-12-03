@@ -42,7 +42,7 @@
     Arial,
     sans-serif;
   letter-spacing: -0.015em;
-  color: var(--color-navy);
+  color: var(--color-heading);
   text-indent: -0.42em;
 }
 
@@ -69,9 +69,9 @@
   display: grid;
   place-items: center;
   border-radius: var(--radius-control);
-  background: #fff;
-  color: var(--color-navy);
-  border: 1px solid var(--color-mist);
+  background: var(--color-surface-raised);
+  color: var(--color-heading);
+  border: 1px solid var(--color-line);
   font:
     700 15px/1 var(--font-display),
     Arial,
@@ -94,22 +94,22 @@
 .who strong {
   display: block;
   font-weight: 600;
-  color: var(--color-ink);
+  color: var(--color-text);
   transition: color 0.3s;
 }
 
 .who span {
   display: block;
   font-size: 14px;
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .tab[aria-selected="false"] .who strong {
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .tab:hover .who strong {
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 /* Timer bar under the active tab */
@@ -172,4 +172,12 @@
   .stage {
     min-height: 0;
   }
+}
+
+:global([data-theme="dark"]) .tabs {
+  border-top-color: var(--color-line);
+}
+
+:global([data-theme="dark"]) .tab {
+  border-bottom-color: var(--color-line);
 }

@@ -6,12 +6,17 @@ import * as THREE from "three";
 
 import { BasaltField } from "../engine/field";
 import type { Cell } from "../engine/hex";
-import type { QuizController } from "../types";
+import { NIGHT_PANEL, NIGHT_QUIZ } from "../engine/palettes";
+import type { QuizController, SceneTheme } from "../types";
 
 const UNANSWERED = 0.14;
 const GAP_X = 1.08;
 
-export function mountQuizScene(host: HTMLElement, questionCount: number): QuizController | null {
+export function mountQuizScene(
+  host: HTMLElement,
+  questionCount: number,
+  theme: SceneTheme = "light",
+): QuizController | null {
   const n = questionCount;
   const cells: Cell[] = Array.from({ length: n }, (_, i) => ({ x: (i - (n - 1) / 2) * GAP_X, z: 0, c: i, r: 0 }));
 
@@ -43,6 +48,7 @@ export function mountQuizScene(host: HTMLElement, questionCount: number): QuizCo
     dimMix: 0.12,
     parallax: [0.6, 0.3],
     introSpread: 0.4,
+    ...(theme === "dark" ? { ...NIGHT_PANEL, ...NIGHT_QUIZ } : {}),
   });
   if (!field.ok) {
     field.dispose();

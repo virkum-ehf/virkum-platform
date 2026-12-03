@@ -155,7 +155,7 @@ export function SelfAssessment() {
                 <div className={styles.scale} aria-hidden="true">
                   <Columns
                     heights={Array(10).fill(40)}
-                    colors={Array.from({ length: 10 }, (_, i) => (i < score ? "#2B59FF" : "#DDE3EC"))}
+                    colors={Array.from({ length: 10 }, (_, i) => (i < score ? "#2B59FF" : "var(--color-line)"))}
                     width={16}
                     gap={6}
                     rise

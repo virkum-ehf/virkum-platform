@@ -18,7 +18,7 @@ export function ScenarioChart({ baseline, target, highlight }: ScenarioChartProp
   return (
     <Columns
       heights={[height(baseline), height(target)]}
-      colors={["#DDE3EC", highlight ? "#2B59FF" : "#1B2A6B"]}
+      colors={["var(--color-line)", highlight ? "#2B59FF" : "var(--scenario-column)"]}
       width={34}
       gap={10}
       height={110}

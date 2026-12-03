@@ -6,6 +6,9 @@ import { cn } from "@virkum/ui";
 import { COMPACT_QUERY, useMediaQuery } from "@virkum/ui/client";
 import { type ReactNode, useRef } from "react";
 
+import { currentTheme } from "@/components/theme/theme";
+import { useTheme } from "@/components/theme/useTheme";
+
 import { HeroFallback } from "./HeroFallback";
 import styles from "./HomeHero.module.css";
 
@@ -17,6 +20,8 @@ export function HeroStage({ children }: { children: ReactNode }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
   const compact = useMediaQuery(COMPACT_QUERY);
+  // Switching day/night rebuilds the field with the other colours.
+  const theme = useTheme();
 
   const { status } = useBasaltScene(
     hostRef,
@@ -33,9 +38,10 @@ export function HeroStage({ children }: { children: ReactNode }) {
           copy.style.opacity = progress > 0 ? String(1 - clamp01(progress * 1.6)) : "";
           copy.style.transform = progress > 0 ? `translate3d(0, ${(-70 * progress).toFixed(1)}px, 0)` : "";
         },
+        theme: currentTheme(),
       });
     },
-    { key: compact ? "compact" : "wide" },
+    { key: `${compact ? "compact" : "wide"}-${theme ?? "pending"}` },
   );
 
   return (

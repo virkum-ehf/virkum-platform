@@ -2,6 +2,9 @@ import "@/styles/globals.css";
 
 import type { Metadata, Viewport } from "next";
 
+import { ThemeScript } from "@/components/theme/ThemeScript";
+import { ThemeSync } from "@/components/theme/ThemeSync";
+import { themeViewport } from "@/components/theme/viewport";
 import en from "@/content/messages/en.json";
 import is from "@/content/messages/is.json";
 import { GlobalNotFound, type NotFoundMessages } from "@/features/not-found/GlobalNotFound";
@@ -19,10 +22,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
-  colorScheme: "light",
-};
+export const viewport: Viewport = themeViewport;
 
 /** Only the namespaces the header and the 404 view need. */
 const pick = (messages: typeof is): NotFoundMessages => ({
@@ -35,7 +35,11 @@ const pick = (messages: typeof is): NotFoundMessages => ({
 export default function GlobalNotFoundPage() {
   return (
     <html lang="is" className={fontVariables} suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body className="antialiased" suppressHydrationWarning>
+        <ThemeSync />
         <GlobalNotFound messages={{ is: pick(is), en: pick(en) }} />
       </body>
     </html>

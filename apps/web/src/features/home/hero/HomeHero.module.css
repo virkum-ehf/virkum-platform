@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--color-navy);
+  background: var(--color-panel);
   color: #fff;
 }
 
@@ -41,13 +41,13 @@
   background:
     linear-gradient(
       90deg,
-      rgba(27, 42, 107, 0.97) 0%,
-      rgba(27, 42, 107, 0.9) 27%,
-      rgba(27, 42, 107, 0.45) 48%,
-      rgba(27, 42, 107, 0) 64%
+      color-mix(in srgb, var(--color-panel) 97%, transparent) 0%,
+      color-mix(in srgb, var(--color-panel) 90%, transparent) 27%,
+      color-mix(in srgb, var(--color-panel) 45%, transparent) 48%,
+      transparent 64%
     ),
-    linear-gradient(0deg, rgba(27, 42, 107, 0.92) 0%, rgba(27, 42, 107, 0) 30%),
-    linear-gradient(180deg, rgba(27, 42, 107, 0.75) 0%, rgba(27, 42, 107, 0) 22%);
+    linear-gradient(0deg, color-mix(in srgb, var(--color-panel) 92%, transparent) 0%, transparent 30%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-panel) 75%, transparent) 0%, transparent 22%);
 }
 
 .inner {
@@ -230,10 +230,10 @@
   .scrim {
     background: linear-gradient(
       180deg,
-      rgba(27, 42, 107, 0.45) 0,
-      rgba(27, 42, 107, 0) 90px,
-      rgba(27, 42, 107, 0) 190px,
-      var(--color-navy) 340px
+      color-mix(in srgb, var(--color-panel) 45%, transparent) 0,
+      transparent 90px,
+      transparent 190px,
+      var(--color-panel) 340px
     );
   }
 

@@ -5,6 +5,9 @@ import type { QuizController } from "@virkum/basalt/types";
 import { Columns, CutCorner } from "@virkum/ui";
 import { useEffect, useRef } from "react";
 
+import { currentTheme } from "@/components/theme/theme";
+import { useTheme } from "@/components/theme/useTheme";
+
 import styles from "./SelfAssessment.module.css";
 
 type QuizFieldProps = {
@@ -21,14 +24,16 @@ type QuizFieldProps = {
 export function QuizField({ scores, step, done }: QuizFieldProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const count = scores.length;
+  // Switching day/night rebuilds the field with the other colours; the effect below restores the answers.
+  const theme = useTheme();
   const { status, controllerRef } = useBasaltScene<QuizController>(
     hostRef,
     async (host, signal) => {
       const { mountQuizScene } = await import("@virkum/basalt/scenes/quiz");
       if (signal.aborted) return null;
-      return mountQuizScene(host, count);
+      return mountQuizScene(host, count, currentTheme());
     },
-    { key: count },
+    { key: `${count}-${theme ?? "pending"}` },
   );
 
   useEffect(() => {

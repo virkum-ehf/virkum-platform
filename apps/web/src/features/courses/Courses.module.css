@@ -22,7 +22,7 @@
 
 /* Courses */
 .courses {
-  border-top: 1px solid var(--color-mist);
+  border-top: 1px solid var(--color-line);
 }
 
 .course {
@@ -30,7 +30,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 24px;
   padding-block: 56px;
-  border-bottom: 1px solid var(--color-mist);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .side {
@@ -43,7 +43,7 @@
     700 15px / 1 var(--font-display),
     Arial,
     sans-serif;
-  color: var(--color-cobalt);
+  color: var(--color-accent);
   margin-bottom: 18px;
 }
 
@@ -54,20 +54,20 @@
 }
 
 .specs {
-  border-top: 1px solid var(--color-mist);
+  border-top: 1px solid var(--color-line);
 }
 
 .specs li {
   padding-block: 12px;
-  border-bottom: 1px solid var(--color-mist);
+  border-bottom: 1px solid var(--color-line);
   font-size: 15px;
   font-weight: 500;
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .specs li.price {
   font-weight: 600;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .main {
@@ -77,7 +77,7 @@
 .description {
   font-size: 18px;
   line-height: 1.7;
-  color: #262d39;
+  color: var(--color-text-soft);
   margin-bottom: 32px;
   max-width: 40em;
 }
@@ -91,12 +91,12 @@
 .facts > div {
   padding: 24px;
   border-radius: 18px;
-  background: var(--color-frost);
+  background: var(--color-surface-tint);
 }
 
 .facts :global(.t-label) {
   margin-bottom: 10px;
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 .facts p:not(:global(.t-label)) {
@@ -109,7 +109,7 @@
   margin-top: var(--section);
   padding: clamp(36px, 5vw, 64px);
   border-radius: var(--radius-card);
-  background: var(--color-frost);
+  background: var(--color-surface-tint);
 }
 
 .know > :global(.t-label) {
@@ -124,7 +124,7 @@
 }
 
 .know > p:not(:global(.t-label)):not(.footnote) {
-  color: var(--color-slate);
+  color: var(--color-muted);
   font-size: 18px;
   max-width: 46em;
 }
@@ -139,8 +139,8 @@
 .pair > div {
   padding: 28px;
   border-radius: 18px;
-  background: #fff;
-  border: 1px solid var(--color-mist);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-line);
 }
 
 .pair > div.train {
@@ -158,7 +158,7 @@
 
 .footnote {
   font-size: 15px;
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 /* Reimbursement: navy panel with the cut corner */
@@ -173,7 +173,7 @@
   column-gap: 24px;
   align-items: center;
   padding: clamp(36px, 5vw, 72px);
-  background: var(--color-navy);
+  background: var(--color-panel);
 }
 
 .reimbCopy {
@@ -241,7 +241,7 @@
   grid-column: 6 / 12;
   font-size: 18px;
   line-height: 1.7;
-  color: #262d39;
+  color: var(--color-text-soft);
 }
 
 /* Book a session */
@@ -256,7 +256,7 @@
   align-items: end;
   padding: clamp(36px, 5vw, 72px);
   border-radius: var(--radius-card);
-  background: var(--color-frost);
+  background: var(--color-surface-tint);
 }
 
 .moreCopy {
@@ -270,7 +270,7 @@
 }
 
 .moreCopy p {
-  color: var(--color-slate);
+  color: var(--color-muted);
   font-size: 18px;
   max-width: 34em;
 }
@@ -282,10 +282,10 @@
 
 /* The company line that ends the page */
 .slimFooter {
-  border-top: 1px solid var(--color-mist);
+  border-top: 1px solid var(--color-line);
   padding-block: 32px;
   font-size: 14px;
-  color: var(--color-slate);
+  color: var(--color-muted);
 }
 
 @media (max-width: 1079px) {

@@ -27,7 +27,7 @@
 }
 
 .progress :global(.t-label) {
-  color: var(--color-slate);
+  color: var(--color-muted);
   margin-bottom: 14px;
 }
 
@@ -43,14 +43,14 @@
     Arial,
     sans-serif;
   letter-spacing: -0.02em;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 /* Question card */
 .card {
   padding: clamp(28px, 4vw, 48px);
-  background: #fff;
-  border: 1px solid var(--color-mist);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
   animation: card-in 0.55s var(--ease-brand) both;
 }
@@ -85,13 +85,13 @@
   min-height: 64px;
   padding: 16px 20px;
   text-align: left;
-  border: 1px solid var(--color-mist);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-control);
-  background: #fff;
+  background: var(--color-surface-raised);
   font-size: 17px;
   font-weight: 500;
   line-height: 1.45;
-  color: var(--color-ink);
+  color: var(--color-text);
   transition:
     border-color 0.15s,
     background-color 0.15s,
@@ -114,7 +114,7 @@
 
 .option[aria-pressed="true"] {
   border-color: var(--color-cobalt);
-  background: var(--color-cobalt-wash);
+  background: var(--color-accent-wash);
   box-shadow: inset 0 0 0 1px var(--color-cobalt);
 }
 
@@ -141,12 +141,12 @@
 .textButton {
   font-weight: 600;
   font-size: 15px;
-  color: var(--color-slate);
+  color: var(--color-muted);
   padding: 12px 0;
 }
 
 .textButton:hover {
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 /* Result */
@@ -178,7 +178,7 @@
 
 .resultBody {
   font-size: 18px;
-  color: var(--color-slate);
+  color: var(--color-muted);
   margin-bottom: 36px;
   max-width: 34em;
 }
@@ -190,13 +190,13 @@
 
 .retake button {
   font-weight: 600;
-  color: var(--color-slate);
+  color: var(--color-muted);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .retake button:hover {
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 /* 3D panel */
@@ -208,7 +208,7 @@
 .panelBody {
   position: relative;
   overflow: hidden;
-  background: var(--color-navy);
+  background: var(--color-panel);
 }
 
 .field {
@@ -277,4 +277,12 @@
   .card {
     animation: none;
   }
+}
+
+:global([data-theme="dark"]) .option:not([aria-pressed="true"]):hover {
+  border-color: var(--color-line-strong);
+}
+
+:global([data-theme="dark"]) .radio {
+  border-color: #566074;
 }

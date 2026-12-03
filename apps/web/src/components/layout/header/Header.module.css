@@ -1,9 +1,9 @@
-/* Sticky white header; transparent with white text while over a dark hero. */
+/* Sticky header (white by day, dark at night); transparent with white text while over a dark hero. */
 .header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: #fff;
+  background: var(--color-surface);
   border-bottom: 1px solid transparent;
   transition:
     background-color 0.35s ease,
@@ -11,7 +11,7 @@
 }
 
 .scrolled {
-  border-bottom-color: var(--color-mist);
+  border-bottom-color: var(--color-line);
 }
 
 .inner {
@@ -36,6 +36,15 @@
   display: none !important;
 }
 
+/* At night the header is dark, so it shows the white-name logo, as it does over the hero. */
+:global([data-theme="dark"]) .logoLight {
+  display: none !important;
+}
+
+:global([data-theme="dark"]) .logoDark {
+  display: block !important;
+}
+
 /* Desktop navigation */
 .nav {
   margin-left: auto;
@@ -51,13 +60,13 @@
     500 15px/1 var(--font-sans),
     Arial,
     sans-serif;
-  color: var(--color-slate);
+  color: var(--color-muted);
   transition: color 0.15s;
 }
 
 .navItem:hover,
 .navItem[aria-current="page"] {
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .navItem[aria-current="page"]::after {
@@ -67,7 +76,7 @@
   right: 14px;
   bottom: -19px;
   height: 2px;
-  background: var(--color-cobalt);
+  background: var(--color-accent);
 }
 
 .actions {
@@ -75,14 +84,14 @@
   align-items: center;
   gap: 16px;
   padding-left: 20px;
-  border-left: 1px solid var(--color-mist);
+  border-left: 1px solid var(--color-line);
 }
 
 /* IS | EN */
 .lang {
   display: inline-flex;
   padding: 3px;
-  border: 1px solid var(--color-mist);
+  border: 1px solid var(--color-line);
   border-radius: 12px;
 }
 
@@ -94,20 +103,62 @@
     Arial,
     sans-serif;
   letter-spacing: 0.06em;
-  color: var(--color-slate);
+  color: var(--color-muted);
   transition:
     background-color 0.15s,
     color 0.15s;
 }
 
 .langOption:hover {
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .langOption[aria-pressed="true"] {
-  background: var(--color-frost);
-  color: var(--color-navy);
+  background: var(--color-surface-tint);
+  color: var(--color-heading);
   cursor: default;
+}
+
+:global([data-theme="dark"]) .langOption[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Day/night switch, as tall as the IS | EN control: a moon by day, a sun at night. The icon
+   follows data-theme in CSS, so it is right from the first paint. */
+.theme {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  color: var(--color-muted);
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.theme:hover {
+  border-color: var(--color-line-strong);
+  color: var(--color-heading);
+}
+
+.theme svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sun {
+  display: none;
+}
+
+:global([data-theme="dark"]) .moon {
+  display: none;
+}
+
+:global([data-theme="dark"]) .sun {
+  display: block;
 }
 
 .menuButton {
@@ -117,7 +168,7 @@
   margin-right: -10px;
   align-items: center;
   justify-content: center;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .menuButton svg {
@@ -173,6 +224,16 @@
   color: #fff;
 }
 
+.overDark .theme {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.overDark .theme:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
 .overDark .cta {
   background: transparent;
   color: #fff;
@@ -196,7 +257,7 @@
   display: none;
   flex-direction: column;
   padding: 8px var(--pad) 32px;
-  background: #fff;
+  background: var(--color-surface);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -210,17 +271,17 @@
   align-items: center;
   justify-content: space-between;
   padding: 18px 0;
-  border-bottom: 1px solid var(--color-mist);
+  border-bottom: 1px solid var(--color-line);
   font:
     700 26px/1.2 var(--font-display),
     Arial,
     sans-serif;
   letter-spacing: -0.02em;
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 .menuItem[aria-current="page"] {
-  color: var(--color-cobalt);
+  color: var(--color-accent);
 }
 
 .menuItem span {
@@ -228,7 +289,7 @@
     500 15px var(--font-sans),
     Arial,
     sans-serif;
-  color: var(--color-slate);
+  color: var(--color-muted);
   letter-spacing: 0;
 }
 
@@ -239,8 +300,10 @@
   gap: 16px;
 }
 
-.menuFoot .lang {
-  justify-self: start;
+.menuControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 @media (max-width: 1079px) {

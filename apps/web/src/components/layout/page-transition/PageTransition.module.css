@@ -15,7 +15,7 @@
   display: block;
   height: 100%;
   margin-inline: -0.5px;
-  background: var(--color-navy);
+  background: var(--color-panel);
   clip-path: polygon(0 3.2%, 50% 0, 100% 3.2%, 100% 100%, 0 100%);
   transform: scaleY(1);
   transform-origin: 50% 0;
